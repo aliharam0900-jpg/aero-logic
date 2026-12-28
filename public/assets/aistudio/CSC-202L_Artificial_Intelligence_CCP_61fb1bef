@@ -1,0 +1,107 @@
+﻿University of Engineering and Technology, New Campus, Lahore
+Department of Computer Science
+
+
+Complex Computing Problem
+Course Code & Title: CSC-202L Artificial Intelligence
+
+
+1. Course Learning Outcome:
+CLO 3: Design and develop an integrated AI-based solution using appropriate tools, frameworks.
+Level of CLO: CLO-3 maps to the 6th level (Create) of Bloom’s taxonomy and to 23-PLO04.
+2. CCP Attributes:
+* A2 Depth of analysis required: The problem has no obvious solution because a locally attractive move may reduce future options or allow the opponent to collect more valuable rescue sites. Students must analyse alternative game states and develop a suitable strategy.
+* A3 Depth of knowledge required: The solution requires first-order logic, Prolog facts and predicates, state representation, game-tree search, Minimax, Alpha-Beta pruning, and correct score evaluation.
+* A8 Interdependence: The solution combines a Prolog rule base, a Python game controller, state-transition logic, adversarial search, and systematic testing.
+
+
+3. Problem Statement:
+Designing an AI Agent for Competitive Rescue Drone Navigation
+
+
+Problem Description:
+An emergency-management agency is evaluating two AI-controlled rescue drones in a competitive disaster-response simulation. The disaster area is represented as a grid containing blocked cells and rescue sites with different point values. Team A and Team B take turns moving their drones to reach unclaimed rescue sites. Each move changes the routes still available to both teams, so choosing the site with the highest immediate reward may not produce the best final result. Team A moves first. A aims to maximize the final score difference (A score − B score), while B aims to minimize it. A drone may move only to a valid adjacent cell. A team must pass when it has no legal move. The simulation ends after eight turns or after both teams pass in consecutive turns.
+Your task is to:
+* Model the disaster-grid rules using first-order logic and Prolog facts and predicates.
+* Develop a Python AI agent that queries Prolog and selects moves using Minimax and Alpha-Beta pruning.
+* Evaluate the agent by comparing decisions, final score differences, and search effort.
+4. Instructions:
+* Work in groups of 3–4 students and identify each member’s contribution in the report.
+* Submit working Python and Prolog code, setup instructions, test evidence, and the technical report. Your project will be graded according to the provided rubrics.
+* Deadline to submit: To be confirmed by the course instructor.
+
+
+5. Deliverables:
+1. Problem Formulation:
+   * Define the state using both drone positions, visited cells, each team’s score, the current player, remaining turns, and the number of consecutive passes.
+   * Use this fixed 4×4 grid: Team A starts at (1,1), Team B at (4,4); blocked cells are (2,2) and (3,3); rescue sites and values are (1,3)=4, (2,4)=5, (3,1)=3, (3,4)=2, (4,2)=4, and (2,1)=2. Drones move one cell up, down, left, or right. They cannot enter blocked, occupied, or previously visited cells; both starting cells are considered visited. The first team to enter a rescue site earns its value.
+   * Define the pass and terminal rules, and use utility = score(A) − score(B). Team A maximizes and Team B minimizes. A pass consumes a turn; the game ends after eight turns or two consecutive passes. Use move order Up, Right, Down, Left, and retain the first move in a tie.
+   * Compare the greedy opening (highest immediate available reward) with the Minimax opening, and show at least one hand-worked state transition and score update.
+2. Prolog Knowledge Base:
+   * Represent the grid, blocked cells, rescue-site values, and starting positions as Prolog facts. Express at least five game rules in first-order predicate logic and encode them as Prolog predicates.
+   * Implement predicates for adjacency, legal moves, available moves, forced passes, score updates, game-over detection, and terminal utility. Show queries with expected results for legal and illegal moves, reward collection, a forced pass, and game over.
+3. Integrated AI Agent:
+   * Build a Python controller that queries Prolog for legal moves at every search state, applies selected moves, and updates the complete game state. Do not duplicate the Prolog move rules in Python.
+   * Implement full Minimax and Minimax with Alpha-Beta pruning using the same move order. Display the selected first move, predicted final score difference, nodes visited, and branches pruned. Both searches must return the same optimal value.
+4. Testing and Technical Report:
+   * Test the supplied grid, a forced-pass configuration in which one team has no legal move while the other can move, and a draw configuration in which terminal scores are equal. Submit source code, setup steps, Prolog query results, score calculations, node-count comparison, one Alpha-Beta cutoff trace, and each group member’s contribution.
+
+
+6. Alignment with Attributes of Complex Computing Problems:
+
+
+Attribute
+	Alignment / Justification
+	Depth of analysis required
+	* A high immediate reward may restrict later routes or allow the opponent to collect better sites.
+* Students must compare greedy choices with outcomes under optimal play and justify the selected move.
+	Depth of knowledge required
+	* Requires first-order logic, Prolog facts and predicates, game-state modeling, Minimax, Alpha-Beta pruning, and utility calculations.
+* Students must correctly model legal moves, passes, score updates, and terminal conditions.
+	Interdependence
+	* Python controls the AI agent and communicates with the Prolog knowledge base.
+* Prolog rules, state transitions, search algorithms, and test cases must work together.
+	
+
+
+
+
+
+Complex Computing Problem Assessment Rubrics
+ 
+Criteria & CCP Attributes
+	Excellent (5)
+	Good (4)
+	Satisfactory (3)
+	Needs Improvement (2)
+	Poor (1)
+	Game State & Formulation (A2, A3)
+	Complete and accurate state, legal moves, pass rule, terminal condition, scoring, and tie handling; strategic choices justified.
+	Correct model with one minor omission or limited justification.
+	Basic state and scoring work, but some rules or trace details are incomplete.
+	Several rules are unclear or incorrectly modeled; the move trace is unreliable.
+	No usable state model or game formulation.
+	Prolog Knowledge Base & FOL (A3, A8)
+	Facts and FOL rules are correctly encoded; predicates verify legal/illegal moves, passes, scores, and game over.
+	Most rules work; one query or predicate has a minor issue.
+	Basic predicates work, but pass, terminal, or scoring logic is incomplete.
+	Multiple rule errors; Prolog is not consistently used to validate moves.
+	No working Prolog knowledge base.
+	Minimax & Alpha-Beta (A2, A3)
+	Both searches return the same optimal value; maximizing/minimizing logic is correct and a cutoff is clearly traced.
+	Both algorithms work with a minor trace or optimization issue.
+	Minimax works, but pruning or the comparison is incomplete.
+	Search ignores the opponent’s best response or prunes incorrectly.
+	No usable adversarial search.
+	Python–Prolog Integration (A3, A8)
+	Python queries Prolog at each state, applies moves and passes correctly, and reports all required outputs.
+	Integration works with minor manual handling or one missing output.
+	Modules exchange some data, but integration is incomplete.
+	Python bypasses Prolog or fails on passes and state updates.
+	Modules run separately or fail to exchange data.
+	Testing & Technical Report (A2, A8)
+	Main, forced-pass, and draw cases are reproducible; scores, node counts, and one cutoff are explained.
+	All cases are tested; comparison or explanation lacks some detail.
+	Two cases are tested or results are only briefly reported.
+	Only one run is shown or there is no controlled node comparison.
+	No reproducible results or technical report.
